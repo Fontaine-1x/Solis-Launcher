@@ -1,0 +1,27 @@
+{
+  "name": "Solis",
+  "scheme": "solis-dev",
+  "api": "http://localhost:3000",
+  "game": {
+    "version": "12.41",
+    "arguments": [
+      "-epicapp=Fortnite",
+      "-epicenv=Prod",
+      "-epiclocale=en-us",
+      "-epicportal",
+      "-skippatchcheck",
+      "-AUTH_TYPE=epic"
+    ]
+  },
+  "links": {
+    "discord": "https://discord.com",
+    "donate": "https://example.com/donate"
+  },
+  "updates": {
+    "manifest": ""
+  },
+  "presence": {
+    "clientId": "",
+    "image": ""
+  }
+}
