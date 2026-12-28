@@ -4,7 +4,7 @@ import { useOnlineCount, useUser } from "@/hooks/queries";
 import useSession from "@/stores/session";
 
 const Balance = ({ label, value, icon }: { label: string; value: number; icon: string }) => (
-  <div className="flex h-14 min-w-24 items-center gap-2.5 rounded-lg border border-white/40 bg-panel/40 px-3">
+  <div className="flex h-14 min-w-24 items-center gap-2.5 rounded-lg border border-white/40 bg-panel/40 pr-5 pl-3">
     <img src={icon} alt="" className="h-8" />
     <div>
       <p className="text-xs font-bold text-white/50 uppercase">{label}</p>
@@ -29,10 +29,12 @@ const ProfileCard = () => {
         )}
         <div className="min-w-0">
           <h1 className="truncate text-2xl font-semibold">Hey, {user?.username ?? username}!</h1>
-          <p className="text-sm text-white/50">
-            <span className="mr-1.5 inline-block size-2 rounded-full bg-green-400" />
+          <p className="text-[13px] text-white/50">
+            There are currently{" "}
+            <span className="mx-0.5 inline-block size-2 rounded-full bg-green-400" />{" "}
             <span className="font-bold text-white">{online.toLocaleString()}</span>{" "}
-            {online === 1 ? "player" : "players"} online in {config.name}
+            {online === 1 ? "player" : "players"} online in{" "}
+            <span className="font-bold text-white">{config.name}.</span>
           </p>
         </div>
       </div>

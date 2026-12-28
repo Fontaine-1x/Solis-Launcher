@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", sans-serif;
+  --font-sans: "Bricolage Grotesque", sans-serif;
+  --font-inter: "Inter", sans-serif;
 
   --color-panel: hsl(198 71% 16%);
   --color-tile: hsl(198 77% 26%);
@@ -9,9 +10,10 @@
   --color-line: hsl(198 57% 36%);
   --color-glow: hsl(198 71% 32%);
   --color-depth: hsl(198 72% 14%);
-  --color-accent: hsl(196 70% 30%);
-  --color-bright: hsl(196 75% 42%);
-  --color-tint: hsl(196 100% 78%);
+  --color-accent: #0c82ad;
+  --color-bright: #11b3ee;
+  --color-blob: #11b3ee;
+  --color-tint: #8ee1ff;
 }
 
 @layer base {

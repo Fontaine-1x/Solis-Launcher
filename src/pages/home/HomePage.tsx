@@ -18,7 +18,7 @@ const HomePage = () => {
           <SeasonCard play={play} />
           <StatsPanel />
         </div>
-        <div className="flex h-50 gap-3">
+        <div className="flex h-53 gap-3">
           <NewsPanel />
           <SupportPanel />
         </div>

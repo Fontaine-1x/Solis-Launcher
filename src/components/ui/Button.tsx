@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes } from "react";
 
 const variants = {
-  primary: "border border-white/50 bg-accent/90 enabled:hover:bg-bright/90",
+  primary: "border border-white/40 bg-accent/90 enabled:hover:bg-bright/90",
   secondary: "border border-white/50 bg-panel/60 enabled:hover:bg-raised/60",
   light: "justify-between! bg-white text-panel enabled:hover:bg-white/90",
 };

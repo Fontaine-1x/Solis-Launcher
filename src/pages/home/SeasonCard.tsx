@@ -9,6 +9,7 @@ import { useNews } from "@/hooks/queries";
 import type { Play } from "@/hooks/usePlay";
 
 const SLIDE_DURATION = 5;
+const buttonStyle = "h-8! rounded-lg! px-3!";
 const VIDEO = /\.(mp4|webm|mov)(\?|$)/i;
 
 const Background = ({ source }: { source: string }) =>
@@ -22,15 +23,23 @@ const ActionButton = ({ action, play }: { action: NewsPost["action"]; play: Play
   switch (action) {
     case "play":
       return (
-        <Button disabled={play.busy} onClick={play.toggle}>
+        <Button className={buttonStyle} disabled={play.busy} onClick={play.toggle}>
           {play.busy && <Spinner />}
-          {play.running ? "Close game" : "Play now"}
+          {play.running ? "CLOSE" : "PLAY NOW"}
         </Button>
       );
     case "discord":
-      return <Button onClick={() => openUrl(config.links.discord)}>Join Discord</Button>;
+      return (
+        <Button className={buttonStyle} onClick={() => openUrl(config.links.discord)}>
+          Join Discord
+        </Button>
+      );
     case "donate":
-      return <Button onClick={() => openUrl(config.links.donate)}>Donate</Button>;
+      return (
+        <Button className={buttonStyle} onClick={() => openUrl(config.links.donate)}>
+          Donate
+        </Button>
+      );
     default:
       return null;
   }
@@ -65,7 +74,9 @@ const SeasonCard = ({ play }: { play: Play }) => {
       <div className="absolute inset-0 bg-linear-to-b from-panel/65 via-panel/10 to-panel/50" />
       <div className="relative flex h-full flex-col items-start justify-between p-3">
         <div>
-          <h2 className="text-2xl font-semibold">{post?.title ?? config.name}</h2>
+          <h2 className="font-inter text-2xl leading-tight font-semibold">
+            {post?.title ?? config.name}
+          </h2>
           <p className="line-clamp-4 text-sm text-white/80">{post?.description}</p>
         </div>
         <ActionButton action={post ? post.action : "play"} play={play} />

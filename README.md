@@ -2,11 +2,13 @@
 
 The launcher for Solis, built with Tauri, React and TypeScript.
 
-![Home](docs/home.jpg)
+| Home                   | Library                      |
+| ---------------------- | ---------------------------- |
+| ![Home](docs/home.png) | ![Library](docs/library.png) |
 
-| Library                      | Shop                   | Settings                       |
-| ---------------------------- | ---------------------- | ------------------------------ |
-| ![Library](docs/library.jpg) | ![Shop](docs/shop.jpg) | ![Settings](docs/settings.jpg) |
+| Shop                   | Settings                       |
+| ---------------------- | ------------------------------ |
+| ![Shop](docs/shop.png) | ![Settings](docs/settings.png) |
 
 ## Credits
 

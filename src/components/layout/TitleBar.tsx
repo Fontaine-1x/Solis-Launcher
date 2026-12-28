@@ -4,27 +4,27 @@ import { HiX } from "react-icons/hi";
 import config from "@/config";
 
 const controls = [
-  { label: "Minimize", icon: BiMinus, action: () => getCurrentWindow().minimize() },
-  { label: "Close", icon: HiX, action: () => getCurrentWindow().close() },
+  { label: "Minimize", icon: BiMinus, size: "size-5", action: () => getCurrentWindow().minimize() },
+  { label: "Close", icon: HiX, size: "size-4", action: () => getCurrentWindow().close() },
 ];
 
 const TitleBar = () => (
   <header
     data-tauri-drag-region
-    className="relative flex h-8 shrink-0 items-center justify-center border-b border-line"
+    className="flex h-8 shrink-0 items-center border-b border-line pr-2"
   >
-    <span className="pointer-events-none text-sm font-medium tracking-wide uppercase">
+    <span className="pointer-events-none flex-1 text-center font-inter text-sm font-medium tracking-wide uppercase">
       {config.name}
     </span>
-    <div className="absolute right-2 flex gap-2">
-      {controls.map(({ label, icon: Icon, action }) => (
+    <div className="flex items-center gap-2.5">
+      {controls.map(({ label, icon: Icon, size, action }) => (
         <button
           key={label}
           aria-label={label}
           className="text-white/70 transition-colors hover:text-white"
           onClick={action}
         >
-          <Icon className="size-5" />
+          <Icon className={size} />
         </button>
       ))}
     </div>

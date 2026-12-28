@@ -13,25 +13,35 @@ const FEATURED_SLOTS = 2;
 const DAILY_SLOTS = 6;
 
 const rarities: Record<string, string> = {
-  common: "from-[#989fa4] to-[#474c54]",
-  uncommon: "from-[#61bf00] to-[#024f03]",
-  rare: "from-[#00afff] to-[#00458a]",
-  epic: "from-[#ce59ff] to-[#4c197b]",
-  legendary: "from-[#ff8b19] to-[#8a3c1d]",
-  icon: "from-[#5cf2f3] to-[#004c71]",
-  marvel: "from-[#ef3537] to-[#5c0a10]",
-  dc: "from-[#5475c7] to-[#101c44]",
-  dark: "from-[#fb22df] to-[#310a4a]",
-  frozen: "from-[#c4dff7] to-[#1d4f7c]",
-  lava: "from-[#f39d09] to-[#4f1310]",
-  shadow: "from-[#717171] to-[#151515]",
-  slurp: "from-[#29f1a3] to-[#0a4a55]",
-  starwars: "from-[#3a5aa8] to-[#0a1024]",
-  gaminglegends: "from-[#5447d6] to-[#17124a]",
+  common: "from-[#989fa4] via-[#6b727d] to-[#474c54]",
+  uncommon: "from-[#a1fe00] via-[#61bf00] to-[#024f03]",
+  rare: "from-[#00afff] via-[#0077c8] to-[#00458a]",
+  epic: "from-[#ce59ff] via-[#8b32cc] to-[#4c197b]",
+  legendary: "from-[#ff8b19] via-[#d45c10] to-[#8a3c1d]",
+  icon: "from-[#5cf2f3] via-[#00b8d4] to-[#004c71]",
+  marvel: "from-[#ef3537] via-[#b3161c] to-[#5c0a10]",
+  dc: "from-[#5475c7] via-[#28418a] to-[#101c44]",
+  dark: "from-[#fb22df] via-[#8b0f9c] to-[#310a4a]",
+  frozen: "from-[#c4dff7] via-[#5da2d8] to-[#1d4f7c]",
+  lava: "from-[#f39d09] via-[#b93a12] to-[#4f1310]",
+  shadow: "from-[#717171] via-[#3a3a3a] to-[#151515]",
+  slurp: "from-[#29f1a3] via-[#0f9c8a] to-[#0a4a55]",
+  starwars: "from-[#3a5aa8] via-[#1c2c5e] to-[#0a1024]",
+  gaminglegends: "from-[#5447d6] via-[#342a8c] to-[#17124a]",
 };
 
-const ItemCard = ({ cosmetic, price }: { cosmetic?: Cosmetic; price: number }) => {
-  const rarity = rarities[cosmetic?.rarity.value ?? ""] ?? "from-raised to-panel";
+type ImageKind = keyof Cosmetic["images"];
+
+const ItemCard = ({
+  cosmetic,
+  image,
+  price,
+}: {
+  cosmetic?: Cosmetic;
+  image: ImageKind;
+  price: number;
+}) => {
+  const rarity = rarities[cosmetic?.rarity.value ?? ""] ?? "from-raised via-tile to-panel";
 
   return (
     <div
@@ -41,7 +51,7 @@ const ItemCard = ({ cosmetic, price }: { cosmetic?: Cosmetic; price: number }) =
         {cosmetic && (
           <motion.img
             key={cosmetic.id}
-            src={cosmetic.images.featured ?? cosmetic.images.icon ?? undefined}
+            src={cosmetic.images[image] ?? cosmetic.images.icon ?? undefined}
             alt=""
             className="absolute inset-0 size-full object-cover"
             initial={{ opacity: 0, scale: 1.08 }}
@@ -50,9 +60,9 @@ const ItemCard = ({ cosmetic, price }: { cosmetic?: Cosmetic; price: number }) =
           />
         )}
       </AnimatePresence>
-      <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 to-transparent px-2.5 pt-8 pb-2">
+      <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 via-black/30 to-transparent px-2.5 pt-8 pb-2">
         <h3 className="truncate text-sm font-semibold">{cosmetic?.name}</h3>
-        <p className="flex items-center gap-1 text-xs font-bold">
+        <p className="flex items-center gap-1 font-inter text-xs font-bold">
           <img src="/vbucks.webp" alt="" className="size-4" />
           {price.toLocaleString()}
         </p>
@@ -64,12 +74,13 @@ const ItemCard = ({ cosmetic, price }: { cosmetic?: Cosmetic; price: number }) =
 interface ItemGridProps {
   entries: CatalogEntry[];
   slots: number;
+  image: ImageKind;
   rotation: number;
   className: string;
   itemClassName: string;
 }
 
-const ItemGrid = ({ entries, slots, rotation, className, itemClassName }: ItemGridProps) => {
+const ItemGrid = ({ entries, slots, image, rotation, className, itemClassName }: ItemGridProps) => {
   const cosmetics = useCosmetics(entries.map((entry) => entry.itemGrants[0].templateId));
 
   return (
@@ -81,6 +92,7 @@ const ItemGrid = ({ entries, slots, rotation, className, itemClassName }: ItemGr
           <div key={slot} className={itemClassName}>
             <ItemCard
               cosmetic={cosmetics[index]?.data}
+              image={image}
               price={entries[index].prices[0]?.finalPrice ?? 0}
             />
           </div>
@@ -127,8 +139,7 @@ const ShopPage = () => {
   return (
     <Page
       title="Item Shop"
-      description="Everything in the in-game shop today."
-      actions={expiration && <Countdown expiration={expiration} onExpire={refetch} />}
+      description="View all cosmetics in the in-game shop through the launcher"
     >
       {isLoading && <Spinner className="m-auto size-8" />}
       {!isLoading && !expiration && (
@@ -141,16 +152,21 @@ const ShopPage = () => {
             <ItemGrid
               entries={featured}
               slots={FEATURED_SLOTS}
+              image="featured"
               rotation={rotation}
               className="flex-1 grid-cols-2"
               itemClassName="h-full"
             />
           </section>
           <section className="flex flex-1 flex-col gap-1">
-            <h2 className="text-lg font-semibold">Daily</h2>
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-semibold">Daily</h2>
+              <Countdown expiration={expiration} onExpire={refetch} />
+            </div>
             <ItemGrid
               entries={daily}
               slots={DAILY_SLOTS}
+              image="icon"
               rotation={rotation}
               className="grid-cols-3"
               itemClassName="aspect-square"
@@ -158,6 +174,9 @@ const ShopPage = () => {
           </section>
         </div>
       )}
+      <p className="card mt-3 px-4 py-2 text-center text-xs text-white/70">
+        These cosmetic items do not grant any competitive advantage.
+      </p>
     </Page>
   );
 };

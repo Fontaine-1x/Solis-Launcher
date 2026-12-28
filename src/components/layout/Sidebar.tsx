@@ -37,9 +37,10 @@ const Sidebar = () => (
     initial={{ x: -30, opacity: 0 }}
     animate={{ x: 0, opacity: 1 }}
   >
-    <div data-tauri-drag-region className="mb-2 flex h-20 items-center justify-center">
+    <div data-tauri-drag-region className="flex justify-center pt-1">
       <img src="/icon.png" alt="" className="pointer-events-none size-12" />
     </div>
+    <div className="mx-auto mb-1.5 h-0.5 w-4/5 bg-linear-to-r from-transparent via-white/30 to-transparent" />
     {pages.map((page) => (
       <PageLink key={page.path} {...page} />
     ))}

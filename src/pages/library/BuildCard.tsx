@@ -1,9 +1,10 @@
 import { revealItemInDir } from "@tauri-apps/plugin-opener";
-import { FaFolderOpen, FaPlay, FaStop, FaTrash } from "react-icons/fa";
+import { FaPlay, FaStop } from "react-icons/fa";
 import Button from "@/components/ui/Button";
 import type { Build } from "@/lib/game";
 import { formatSeason } from "@/lib/format";
 import useLibrary from "@/stores/library";
+import BuildMenu from "./BuildMenu";
 
 interface BuildCardProps {
   build: Build;
@@ -23,10 +24,11 @@ const BuildCard = ({ build, running, disabled, onLaunch, onClose }: BuildCardPro
         alt=""
         className="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-105"
       />
-      <div className="relative flex items-center justify-between gap-2 border-t border-white/50 bg-panel/80 px-3 py-2">
+      <div className="absolute inset-0 bg-linear-to-b from-panel/0 to-panel/85" />
+      <div className="relative flex items-center justify-between gap-2 border-t border-white/50 bg-accent/20 px-3 py-2">
         <div className="min-w-0">
           <h2 className="text-lg font-semibold">{formatSeason(build.version)}</h2>
-          <p className="truncate text-xs text-white/50">
+          <p className="truncate text-[11px] font-thin text-white/50">
             {build.version}-CL-{build.changelist}
           </p>
         </div>
@@ -37,25 +39,13 @@ const BuildCard = ({ build, running, disabled, onLaunch, onClose }: BuildCardPro
             disabled={disabled}
             onClick={running ? onClose : onLaunch}
           >
-            {running ? <FaStop /> : <FaPlay />}
+            {running ? <FaStop className="size-3" /> : <FaPlay className="size-3" />}
           </Button>
-          <Button
-            variant="secondary"
-            icon
-            aria-label="Open folder"
-            onClick={() => revealItemInDir(build.path)}
-          >
-            <FaFolderOpen />
-          </Button>
-          <Button
-            variant="secondary"
-            icon
-            aria-label="Remove from library"
+          <BuildMenu
             disabled={running}
-            onClick={() => remove(build.path)}
-          >
-            <FaTrash />
-          </Button>
+            onOpenFolder={() => revealItemInDir(build.path)}
+            onRemove={() => remove(build.path)}
+          />
         </div>
       </div>
     </article>
